@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#Author: nahuel
+#Rance03.exe
+#Rating=1-5
+export PW_WINE_USE="PROTON_LG"
+export PW_PREFIX_NAME="DEFAULT"
+export FILE_SHA256SUM="c0e5cc0861d193395ddc600f92b14a64aca37087ceeafab1f4c9999f8e00d009"
+export WINEDLLOVERRIDES="d3d9=b,dxgi=b"

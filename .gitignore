@@ -1,0 +1,9 @@
+# Archivos generados por herramientas/instalar.py
+salida/
+backup/
+trabajo/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
