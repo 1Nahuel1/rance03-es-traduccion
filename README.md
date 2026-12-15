@@ -19,8 +19,8 @@ se construye en tu equipo.
 | Archivo | Descripción |
 |---|---|
 | `fuente/mensajes.json` | 32.622 mensajes de la historia (`m[]`), por ID. |
-| `fuente/es.json` | 1.057 cadenas de sistema, interfaz y combate (`s[]`). |
-| `fuente/ex/*.json` | 25 diccionarios de tablas EX: objetos, monstruos, habilidades, tiendas, ciudades (3.021 cadenas). |
+| `fuente/es.json` | 1.058 cadenas de sistema, interfaz y combate (`s[]`). |
+| `fuente/ex/*.json` | 25 diccionarios de tablas EX: objetos, monstruos, habilidades, tiendas, ciudades (3.018 cadenas). |
 | `fuente/pact_es.json` | 69 rótulos del menú de Configuración. |
 | `herramientas/instalar.py` | Genera (y opcionalmente instala) los tres archivos traducidos. |
 | `portproton/Rance03.exe.ppdb` | Configuración probada de PortProton. |
@@ -65,6 +65,16 @@ Eso es todo. El script:
 
 Después lanzá el juego normalmente (en Linux, desde PortProton: ver
 [`docs/PORT_PROTON.md`](docs/PORT_PROTON.md)).
+
+### Partidas guardadas
+
+Podés seguir usando tus partidas:
+
+- Las creadas con el **juego base en inglés** cargan normalmente.
+- Las creadas con la **versión 1.0.0** de este parche también: la 1.0.1 corrige
+  el cuelgue al entrar a la torre de M Land sin invalidar los saves.
+- Si actualizás desde una versión anterior, volvé a ejecutar el instalador con
+  `--install` sobre la carpeta del juego (el script hace backup antes).
 
 ### Sin instalar (solo generar)
 

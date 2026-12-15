@@ -28,6 +28,36 @@ y volvé a ejecutar el instalador.
 
 ---
 
+## Se cuelga al entrar a la torre de M Land
+
+Texto del error:
+
+```
+【CALLMETHOD】命令
+NULLオブジェクトからメソッドが呼び出されました
+```
+
+**Causa:** el dungeon de M Land se llama `TOWER` en el juego base y `TORRE` en
+esta traducción. El identificador se guarda **dentro de la partida** (en
+`g_dungeon`), así que las partidas creadas con la versión 1.0.0 del parche
+llevaban `TORRE` mientras el juego pedía `TOWER`. La búsqueda devolvía `-1` y el
+motor llamaba a un método sobre NULL.
+
+**Solución:** usá la versión actual del parche. El instalador genera:
+
+- `Rance03.ex` con la tabla `ダンジョンTORRE` (la que usa el juego) y un alias
+  `ダンジョンTOWER` para las partidas del juego base en inglés.
+- `Rance03.ain` con `s[4455] = "TORRE"` (el id que se usa al entrar a la torre).
+
+Con eso cargan las partidas de la 1.0.0 y las del juego base en inglés creadas
+dentro de la torre. No hace falta empezar una partida nueva.
+
+Si el cuelgue sigue apareciendo, regenerá los tres archivos desde originales
+limpios (ver [`INSTALACION.md`](INSTALACION.md)) y verificá los hashes en
+[`VERIFICACION.md`](VERIFICACION.md).
+
+---
+
 ## Pantalla negra al lanzar
 
 **Causa:** DXVK no funciona con este juego.

@@ -112,6 +112,59 @@ def construir_ain(alice: Alice, base: Path, destino: Path, trabajo: Path) -> Pat
     return destino
 
 
+# El dungeon de M Land se llama "TOWER" en el juego base y "TORRE" en la
+# traduccion. El id se guarda dentro de la partida (g_dungeon), asi que las
+# partidas hechas con el parche 1.0.0 guardan "TORRE" y las del juego base en
+# ingles guardan "TOWER". Se deja la tabla con el id nuevo y un alias con el
+# viejo para que las dos puedan cargar el mapa.
+DUNGEON_VIEJO = "TOWER"
+DUNGEON_NUEVO = "TORRE"
+
+
+def compat_dungeon(lineas: list[str]) -> tuple[list[str], int]:
+    """Renombra el dungeon TOWER a TORRE y deja una tabla alias ダンジョンTOWER."""
+    salida, i, cambios = [], 0, 0
+    en_info = False
+    tabla = f"table ダンジョン{DUNGEON_VIEJO} = {{"
+
+    while i < len(lineas):
+        linea = lineas[i]
+
+        if linea.startswith(tabla):
+            bloque = [linea]
+            i += 1
+            while i < len(lineas):
+                bloque.append(lineas[i])
+                i += 1
+                if bloque[-1].startswith("};"):
+                    break
+            salida.append(f"table ダンジョン{DUNGEON_NUEVO} = {{\n")
+            salida.extend(bloque[1:])
+            salida.append("\n")
+            salida.extend(bloque)          # alias con el id viejo
+            cambios += 1
+            continue
+
+        if linea.startswith("table ダンジョン情報 = {"):
+            en_info = True
+        elif linea.startswith("};"):
+            en_info = False
+        elif en_info:
+            m = re.match(r'(\s*\{ )"([^"]*)"(, )"([^"]*)"', linea)
+            if m and m.group(2) == DUNGEON_VIEJO:
+                segundo = m.group(4)
+                if segundo == DUNGEON_VIEJO:
+                    segundo = DUNGEON_NUEVO
+                linea = (f'{m.group(1)}"{DUNGEON_NUEVO}"{m.group(3)}'
+                         f'"{segundo}"' + linea[m.end():])
+                cambios += 1
+
+        salida.append(linea)
+        i += 1
+
+    return salida, cambios
+
+
 def construir_ex(alice: Alice, base: Path, destino: Path, trabajo: Path) -> Path:
     dump = trabajo / "ex_dump.x"
     rc, msg = alice("ex", "dump", "-o", dump, base)
@@ -122,11 +175,27 @@ def construir_ex(alice: Alice, base: Path, destino: Path, trabajo: Path) -> Path
     for archivo in (FUENTE / "ex").glob("*.json"):
         diccionarios[archivo.stem] = json.loads(archivo.read_text(encoding="utf-8"))
 
+    lineas = dump.read_text(encoding="utf-8").splitlines(keepends=True)
+
+    # Las tablas que declaran "indexed string" usan la primera columna como ID
+    # interno del motor. Traducirla rompe las busquedas (por ejemplo el dungeon
+    # "TOWER" de M Land deja el juego colgado en NULL).
+    protegidas = set()
+    tabla_actual = None
+    for linea in lineas:
+        m = re.match(r"^table (\S+) = \{", linea)
+        if m:
+            tabla_actual = m.group(1)
+        elif linea.startswith("};"):
+            tabla_actual = None
+        elif tabla_actual and re.match(r"\s*\{ indexed string", linea):
+            protegidas.add(tabla_actual)
+
     sufijos = re.compile(r"( ★\d+| \d+\.\d+| \d+| \+| [ΘΣΨΩ∞↑])$")
     actual, cambios = None, 0
     salida = []
 
-    for linea in dump.read_text(encoding="utf-8").splitlines(keepends=True):
+    for linea in lineas:
         m = re.match(r"^table (\S+) = \{", linea)
         if m:
             actual = m.group(1)
@@ -155,8 +224,32 @@ def construir_ex(alice: Alice, base: Path, destino: Path, trabajo: Path) -> Path
                         return f'"{escapar(seguro[resto])}{crudo[len(resto):]}"'
                 return mo.group(0)
 
-            linea = re.sub(r'"((?:[^"\\]|\\.)*)"', reponer, linea)
+            # en las tablas con ID textual se respeta la primera columna
+            if actual in protegidas:
+                cabeza = re.match(r'[^"]*"(?:[^"\\]|\\.)*"', linea)
+            else:
+                cabeza = None
+
+            if cabeza:
+                inicio = cabeza.group(0)
+                # si el ID ya venia traducido (build antiguo), se restaura
+                celda = re.search(r'"((?:[^"\\]|\\.)*)"', inicio)
+                if celda:
+                    reverso = {v: k for k, v in diccionarios[actual].items()}
+                    original = reverso.get(celda.group(1))
+                    if original is not None:
+                        inicio = (inicio[:celda.start(1)] + escapar(original)
+                                  + inicio[celda.end(1):])
+                linea = inicio + re.sub(
+                    r'"((?:[^"\\]|\\.)*)"', reponer, linea[len(inicio):])
+            else:
+                linea = re.sub(r'"((?:[^"\\]|\\.)*)"', reponer, linea)
         salida.append(linea)
+
+    salida, alias = compat_dungeon(salida)
+    if alias:
+        print(f"  dungeon {DUNGEON_VIEJO} -> {DUNGEON_NUEVO} "
+              f"(+ alias con el id viejo)")
 
     edit = trabajo / "ex_es.x"
     edit.write_text("".join(salida), encoding="utf-8")
