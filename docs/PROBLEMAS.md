@@ -81,7 +81,7 @@ Ver [`PORT_PROTON.md`](PORT_PROTON.md).
    ls -l "/ruta/a/Rance 3/Rance03.ain"
    ```
 
-   Tiene que pesar **2.617.974 bytes**. Si pesa ~2.342.442, es el original inglés.
+   Tiene que pesar **2.617.977 bytes**. Si pesa ~2.342.442, es el original inglés.
 
 2. Comprobá que estás editando la carpeta correcta (a veces hay dos instalaciones).
 

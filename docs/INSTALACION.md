@@ -72,7 +72,7 @@ py herramientas\instalar.py --game-dir "C:\Juegos\Rance 3" --alice "C:\alice-too
    (sin distinguir mayúsculas/minúsculas).
 2. Copia los originales a `backup/` con fecha y hora.
 3. Genera en `salida/`:
-   - `Rance03.ain` con 32.622 mensajes + 1.057 cadenas en español.
+   - `Rance03.ain` con 32.622 mensajes + 1.058 cadenas en español.
    - `Rance03.ex` con las tablas (objetos, monstruos, habilidades, tiendas...).
    - `Rance03Pact.afa` con los rótulos del menú de Configuración.
 4. Copia los tres archivos a la carpeta del juego.
@@ -148,7 +148,7 @@ O volvé a copiar los originales de tu instalación/copia de seguridad.
 ls -l "/ruta/a/Rance 3/Rance03.ain"
 ```
 
-Debe pesar **2.617.974 bytes**. Si pesa ~2.342.442, sigue el original inglés.
+Debe pesar **2.617.977 bytes**. Si pesa ~2.342.442, sigue el original inglés.
 
 También podés comparar hashes:
 

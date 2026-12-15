@@ -124,8 +124,8 @@ funciona.
 | Parte | Cantidad |
 |---|---|
 | Historia, narración y diálogos | 32.622 mensajes |
-| Interfaz, menús, combate, objetos | 1.057 cadenas |
-| Tablas EX (objetos, monstruos, habilidades, tiendas, ciudades, mapas) | 3.021 cadenas |
+| Interfaz, menús, combate, objetos | 1.058 cadenas |
+| Tablas EX (objetos, monstruos, habilidades, tiendas, ciudades, mapas) | 3.018 cadenas |
 | Menú de Configuración | 69 rótulos |
 
 Incluye también todos los textos de las 20 tablas EX visibles (nombres de
@@ -159,8 +159,9 @@ resultados de combate, etc.).
 | Síntoma | Solución |
 |---|---|
 | `Sys43VM Error` / `CALLMETHOD` al arrancar | Versión antigua del parche que traducía claves internas. Actualizá el repo y regenerá con `instalar.py`. |
+| `CALLMETHOD` al entrar a la torre de M Land | Bug de la 1.0.0. Actualizá a la 1.0.1 y regenerá los archivos. |
 | Pantalla negra al lanzar | DXVK no funciona con este juego. Usá el `.ppdb` incluido (WineD3D). |
-| El texto sigue en inglés | No se copiaron los archivos, o se copiaron a otra carpeta. Revisá que `Rance03.ain` en la carpeta del juego pese ~2.617.974 bytes. |
+| El texto sigue en inglés | No se copiaron los archivos, o se copiaron a otra carpeta. Revisá que `Rance03.ain` en la carpeta del juego pese ~2.617.977 bytes. |
 | Faltan acentos | Es intencional (CP932). Ver arriba. |
 | Las tablas EX siguen en japonés | Tu copia base no es la versión en inglés; los diccionarios EX son inglés→español. |
 | Error al ejecutar `alice.exe` | Falta Wine (Linux) o la ruta a `alice.exe` es incorrecta. |
@@ -175,8 +176,8 @@ El build de referencia (reproducible byte a byte desde los originales) da:
 
 | Archivo | Tamaño | SHA256 |
 |---|---|---|
-| `Rance03.ain` | 2.617.974 | `5c4c421e91022d9f5d520fdffaebe82bd296445f7167da47740b7b9c38fe35c9` |
-| `Rance03.ex` | 178.574 | `f6d1617dd1729c1225f303746eca52b3e76f3f50bfb810fb6dd83f04b727f253` |
+| `Rance03.ain` | 2.617.977 | `8b00fde97a54820bfc0474ec4d2a4c16471ef07e744698d0e3bc52e0c88eeaf3` |
+| `Rance03.ex` | 180.944 | `6a57e5124e71b28fa9f040cc4c942549ab4423a6814dd2bf98cd75c4c3a22a71` |
 | `Rance03Pact.afa` | 226.032 | `f49acd7127e292a076763d71ae2e72c6498e596618ebbcd45c87f140d064d769` |
 
 Plataforma probada: PortProton `PROTON_LG_10-28`, WineD3D. Detalles en

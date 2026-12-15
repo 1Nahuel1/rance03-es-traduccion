@@ -95,7 +95,7 @@ Verificado en PortProton con `PROTON_LG_10-28` y WineD3D:
 | Componente | Cadenas |
 |---|---|
 | Historia (`m[]`) | 32.622 |
-| Interfaz y sistema (`s[]`) | 1.057 |
-| Tablas EX | 3.021 |
+| Interfaz y sistema (`s[]`) | 1.058 |
+| Tablas EX | 3.018 |
 | Configuración (Pact) | 69 |
-| **Total** | **36.769** |
+| **Total** | **36.767** |
