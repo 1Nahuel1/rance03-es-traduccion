@@ -20,7 +20,7 @@ se construye en tu equipo.
 |---|---|
 | `fuente/mensajes.json` | 32.622 mensajes de la historia (`m[]`), por ID. |
 | `fuente/es.json` | 1.058 cadenas de sistema, interfaz y combate (`s[]`). |
-| `fuente/ex/*.json` | 25 diccionarios de tablas EX: objetos, monstruos, habilidades, tiendas, ciudades (3.018 cadenas). |
+| `fuente/ex/*.json` | 26 diccionarios de tablas EX: objetos, monstruos, habilidades, tiendas, ciudades y frases de combate (4.284 cadenas). |
 | `fuente/pact_es.json` | 69 rótulos del menú de Configuración. |
 | `herramientas/instalar.py` | Genera (y opcionalmente instala) los tres archivos traducidos. |
 | `portproton/Rance03.exe.ppdb` | Configuración probada de PortProton. |
@@ -73,6 +73,8 @@ Podés seguir usando tus partidas:
 - Las creadas con el **juego base en inglés** cargan normalmente.
 - Las creadas con la **versión 1.0.0** de este parche también: la 1.0.1 corrige
   el cuelgue al entrar a la torre de M Land sin invalidar los saves.
+- La 1.0.2 solo agrega las frases de combate: no toca el `.ain` ni el `.pact`, así
+  que también carga cualquier partida anterior.
 - Si actualizás desde una versión anterior, volvé a ejecutar el instalador con
   `--install` sobre la carpeta del juego (el script hace backup antes).
 
@@ -125,12 +127,12 @@ funciona.
 |---|---|
 | Historia, narración y diálogos | 32.622 mensajes |
 | Interfaz, menús, combate, objetos | 1.058 cadenas |
-| Tablas EX (objetos, monstruos, habilidades, tiendas, ciudades, mapas) | 3.018 cadenas |
+| Tablas EX (objetos, monstruos, habilidades, tiendas, ciudades, mapas, frases de combate) | 4.284 cadenas |
 | Menú de Configuración | 69 rótulos |
 
-Incluye también todos los textos de las 20 tablas EX visibles (nombres de
+Incluye también todos los textos de las 21 tablas EX visibles (nombres de
 objetos, descripciones, monstruos, habilidades, ciudades, posadas, telones,
-resultados de combate, etc.).
+resultados de combate, frases de los personajes en combate, etc.).
 
 ---
 
@@ -177,7 +179,7 @@ El build de referencia (reproducible byte a byte desde los originales) da:
 | Archivo | Tamaño | SHA256 |
 |---|---|---|
 | `Rance03.ain` | 2.617.977 | `8b00fde97a54820bfc0474ec4d2a4c16471ef07e744698d0e3bc52e0c88eeaf3` |
-| `Rance03.ex` | 180.944 | `6a57e5124e71b28fa9f040cc4c942549ab4423a6814dd2bf98cd75c4c3a22a71` |
+| `Rance03.ex` | 180.510 | `b267f0e11d8f685dedc3adbb3826180b3e6e7d5082b0d815d3093c5442d552b0` |
 | `Rance03Pact.afa` | 226.032 | `f49acd7127e292a076763d71ae2e72c6498e596618ebbcd45c87f140d064d769` |
 
 Plataforma probada: PortProton `PROTON_LG_10-28`, WineD3D. Detalles en

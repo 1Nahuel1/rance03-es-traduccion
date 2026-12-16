@@ -8,7 +8,7 @@ Datos del build de referencia, generado desde los archivos originales con
 | Archivo | Tamaño | MD5 | SHA256 |
 |---|---|---|---|
 | `Rance03.ain` | 2.617.977 | `7944c31e506f60e62d308d443f2a5edc` | `8b00fde97a54820bfc0474ec4d2a4c16471ef07e744698d0e3bc52e0c88eeaf3` |
-| `Rance03.ex` | 180.944 | `669b6ce521fd233eaec6814ec8fcadfa` | `6a57e5124e71b28fa9f040cc4c942549ab4423a6814dd2bf98cd75c4c3a22a71` |
+| `Rance03.ex` | 180.510 | `1fb1981b5956449ada0e3bd9e6aed9c3` | `b267f0e11d8f685dedc3adbb3826180b3e6e7d5082b0d815d3093c5442d552b0` |
 | `Rance03Pact.afa` | 226.032 | `252a472203bf0db862481c66de66e641` | `f49acd7127e292a076763d71ae2e72c6498e596618ebbcd45c87f140d064d769` |
 
 ## Reproducibilidad
@@ -78,6 +78,29 @@ grep -c '^table ダンジョンTORRE\|^table ダンジョンTOWER' /tmp/ex.x   #
 grep -m1 '^;s\[4455\]' /tmp/volcado.txt                            # "TORRE"
 ```
 
+## Frases de combate (`システムボイス情報`)
+
+Las frases que los personajes dicen durante el combate ("barks") no están en
+`s[]` ni en `m[]`: viven en la tabla EX `システムボイス情報` (1.266 filas,
+1.007 textos únicos, 23 personajes). Está traducida en
+`fuente/ex/システムボイス情報.json`.
+
+- La primera columna (`playerId`) es el nombre interno del personaje: **no** se
+  traduce, el instalador la protege.
+- 348 de las frases reutilizan la misma traducción que ya existía en `s[]`, para
+  que una misma línea se lea igual en el log y en la tabla.
+- Igual que el resto del EX, el texto va en ASCII sin tildes.
+
+Comprobación:
+
+```bash
+wine alice.exe ex dump -o /tmp/ex.x salida/Rance03.ex
+awk '/^table システムボイス情報/{f=1;next} f&&/^}/{exit} f' /tmp/ex.x | grep -c '{'   # 1266
+```
+
+La tabla tiene 1.266 filas en el original y en la traducción, y el resto de las
+109 tablas del `.ex` quedan idénticas.
+
 ## Prueba en juego
 
 Verificado en PortProton con `PROTON_LG_10-28` y WineD3D:
@@ -89,6 +112,8 @@ Verificado en PortProton con `PROTON_LG_10-28` y WineD3D:
 - Sin errores `Sys43VM`.
 - Viaje a M Land y entrada al dungeon `TORRE` (con partida creada con la 1.0.0).
 - Combate y salida de la torre sin cuelgues.
+- Frases de combate en español (`Kanami: "Llego Kanami Kentou!"`), sin restos en
+  inglés en el log.
 
 ## Estadísticas de la traducción
 
@@ -96,6 +121,6 @@ Verificado en PortProton con `PROTON_LG_10-28` y WineD3D:
 |---|---|
 | Historia (`m[]`) | 32.622 |
 | Interfaz y sistema (`s[]`) | 1.058 |
-| Tablas EX | 3.018 |
+| Tablas EX | 4.284 |
 | Configuración (Pact) | 69 |
-| **Total** | **36.767** |
+| **Total** | **38.033** |
